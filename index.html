@@ -4,55 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora</title>
-    <script src="aula3.js" defer></script>
-    <script src="interacao.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
     <link rel="stylesheet" href="style.css">
+    <script src="interacao.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Calculadora</h1>
-    </header>
+    <div class="formas" aria-hidden="true">
+        <span class="forma circulo"></span>
+        <span class="forma quadrado"></span>
+        <span class="forma arco"></span>
+        <span class="forma anel"></span>
+    </div>
 
-    <main>
-        <section class="op soma" data-sinal="+">
-            <h2>Soma</h2>
-            <div class="campos">
-                <input type="number" id="n1" placeholder="Número 1" aria-label="Soma: número 1">
-                <input type="number" id="n2" placeholder="Número 2" aria-label="Soma: número 2">
-            </div>
-            <button onclick="somar()">Somar</button>
-            <p id="resultado" aria-live="polite">resultado:</p>
-        </section>
+    <div class="pagina">
+        <header class="intro">
+            <h1>Calcu<span>ladora</span></h1>
+            <ul class="legenda">
+                <li class="amarelo"><b>+</b> Soma</li>
+                <li class="laranja"><b>−</b> Subtração</li>
+                <li class="lilas"><b>×</b> Multiplicação</li>
+                <li class="menta"><b>÷</b> Divisão</li>
+            </ul>
+        </header>
 
-        <section class="op subtracao" data-sinal="−">
-            <h2>Subtração</h2>
-            <div class="campos">
-                <input type="number" id="n3" placeholder="Número 1" aria-label="Subtração: número 1">
-                <input type="number" id="n4" placeholder="Número 2" aria-label="Subtração: número 2">
+        <main class="calculadora" id="calculadora" aria-label="Calculadora">
+            <div class="topo">
+                <span class="modelo">Calc<b>·01</b></span>
+                <span class="luzes" aria-hidden="true">
+                    <i data-op="+"></i><i data-op="−"></i><i data-op="×"></i><i data-op="÷"></i>
+                </span>
             </div>
-            <button onclick="subtrair()">Subtrair</button>
-            <p id="resultado2" aria-live="polite">resultado:</p>
-        </section>
 
-        <section class="op multiplicacao" data-sinal="×">
-            <h2>Multiplicação</h2>
-            <div class="campos">
-                <input type="number" id="n5" placeholder="Número 1" aria-label="Multiplicação: número 1">
-                <input type="number" id="n6" placeholder="Número 2" aria-label="Multiplicação: número 2">
-            </div>
-            <button onclick="mutiplicar()">Multiplicar</button>
-            <p id="resultado3" aria-live="polite">resultado:</p>
-        </section>
+            <output class="visor" id="visor" aria-live="polite" data-sinal="=">
+                <span id="conta" class="conta">Digite dois números</span>
+                <span id="resultado" class="resultado">0</span>
+            </output>
 
-        <section class="op divisao" data-sinal="÷">
-            <h2>Divisão</h2>
             <div class="campos">
-                <input type="number" id="n7" placeholder="Número 1" aria-label="Divisão: número 1">
-                <input type="number" id="n8" placeholder="Número 2" aria-label="Divisão: número 2">
+                <label class="campo">
+                    <span>A</span>
+                    <input type="number" id="numero1" step="any" placeholder="0" aria-label="Primeiro número">
+                </label>
+                <label class="campo">
+                    <span>B</span>
+                    <input type="number" id="numero2" step="any" placeholder="0" aria-label="Segundo número">
+                </label>
             </div>
-            <button onclick="divisão()">Dividir</button>
-            <p id="resultado4" aria-live="polite">resultado:</p>
-        </section>
-    </main>
+
+            <div class="teclas">
+                <button type="button" class="tecla op amarelo" data-op="+" onclick="somar()" aria-label="Somar">+</button>
+                <button type="button" class="tecla op laranja" data-op="−" onclick="subtrair()" aria-label="Subtrair">−</button>
+                <button type="button" class="tecla op lilas" data-op="×" onclick="multiplicar()" aria-label="Multiplicar">×</button>
+                <button type="button" class="tecla op menta" data-op="÷" onclick="dividir()" aria-label="Dividir">÷</button>
+                <button type="button" class="tecla limpar" onclick="limpar()">Limpar</button>
+            </div>
+        </main>
+    </div>
 </body>
 </html>
